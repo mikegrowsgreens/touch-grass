@@ -71,6 +71,6 @@ You can always disable the extension at `chrome://extensions`. The games defeat 
 
 ## What broke
 
-Park sync once failed silently. When the phone couldn't reach the relay, passes were handed out on the honor system and nobody could tell. The page now shows a loud banner when that happens.
+On a phone without NextDNS credentials saved, you could win all three games, get a pass, and the site stayed blocked with no explanation. The park page now shows a loud "ranger radio offline" banner until the credentials are there.
 
 MIT license. Built by [Mike Paulus](https://mikegrowsgreens.com).
