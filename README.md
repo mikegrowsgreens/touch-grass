@@ -1,8 +1,12 @@
-# 🌿 Touch Grass National Park
+# Touch Grass National Park
+
+A Chrome extension and phone app that makes you win three mini-games before you can open social media. Live at [touchgrass.mikegrowsgreens.com](https://touchgrass.mikegrowsgreens.com).
+
+![The park sign you get in place of Facebook](docs/park.png)
 
 Two ways in to the park:
 
-- **Chrome extension** (`extension/`) — blocks the feeds on desktop Chrome. Install below, or from the Chrome Web Store (link coming once the listing is live — see [STORE-LISTING.md](STORE-LISTING.md)).
+- **Chrome extension** (`extension/`) — blocks the feeds on desktop Chrome. Install steps are below.
 - **Web park + phone** (`web/`) — installable PWA at [touchgrass.mikegrowsgreens.com](https://touchgrass.mikegrowsgreens.com) that blocks sites on your *phone* via NextDNS. Guided setup included.
 
 One **park pass code** (options page ↔ web settings) moves your whole setup — sites, pass rules, trail-cam theme — between both, and to friends. Codes never contain API keys.
@@ -62,4 +66,11 @@ You can always disable the extension at `chrome://extensions`. The games defeat 
 
 ## Stack
 
-Vanilla JS, Manifest V3, `declarativeNetRequest` redirects. No build step, no dependencies, no tracking, no server. Your data never leaves your browser (the only network call is to Giphy, if you add a key).
+- **Extension:** vanilla JS, Manifest V3, `declarativeNetRequest` redirects. No build step, no dependencies, no analytics. It calls Giphy or cataas for GIFs. If you turn on Park sync, it also sends your block settings to the relay so your phone can pick them up. API keys never go with them.
+- **Web park:** Next.js PWA with NextDNS for phone blocking. The site uses Google Analytics.
+
+## What broke
+
+Park sync once failed silently. When the phone couldn't reach the relay, passes were handed out on the honor system and nobody could tell. The page now shows a loud banner when that happens.
+
+MIT license. Built by [Mike Paulus](https://mikegrowsgreens.com).
